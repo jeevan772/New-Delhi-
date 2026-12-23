@@ -1,0 +1,18 @@
+{
+  "appId": "com.thelooks.salon",
+  "appName": "SANDEEP KAMBOJ Salon",
+  "webDir": "public",
+  "server": {
+    "url": "https://salon-website-ten-ashy.vercel.app",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0B0B0C",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#0B0B0C",
+    "contentInset": "automatic"
+  }
+}
