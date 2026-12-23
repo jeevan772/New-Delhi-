@@ -142,7 +142,8 @@ export function BookingDrawer({
   );
 
   const availableSlots = useMemo(
-    () => (date ? TIME_SLOTS.filter((slot) => !isSlotPast(slot) && !isSlotFull(slot)) : []),
+    (): string[] =>
+      date ? TIME_SLOTS.filter((slot) => !isSlotPast(slot) && !isSlotFull(slot)) : [],
     [date, isSlotPast, isSlotFull]
   );
 

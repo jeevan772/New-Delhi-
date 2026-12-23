@@ -391,7 +391,7 @@ export function SalonExperience({ content }: SalonExperienceProps) {
           lang={lang}
           services={activeServices}
           salon={salon}
-          dbReady={false}
+          dbReady={true}
           preselectedServiceId={selectedServiceId}
         />
       </div>
