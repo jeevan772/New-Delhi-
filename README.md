@@ -1,4 +1,4 @@
-# SANDEEP KAMBOJ — Unisex Salon (Full-Stack Next.js)
+# THE LOOKS — Salon by Sandeep Kamboj (Full-Stack Next.js)
 
 Obsidian (`#0B0B0C`) & Champagne Gold (`#DFB775`) luxury full-stack hair salon web app with **pure scroll-driven animations (no `<video>` tags)**, bilingual **EN / ਪੰਜਾਬੀ** interface, live **SQLite + Prisma** booking & availability engine, protected **Admin Dashboard** (Bookings + Services CRUD), **PWA installability**, and **Capacitor-ready** mobile app configuration.
 

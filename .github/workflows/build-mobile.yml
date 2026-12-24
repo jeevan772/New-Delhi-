@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      build_ios:
+        description: "Also build unsigned iOS .xcarchive (uses macOS runner)"
+        type: boolean
+        default: true
 
 jobs:
   android:
@@ -41,6 +46,7 @@ jobs:
 
   ios:
     name: Build iOS Archive (Unsigned)
+    if: github.event_name == 'workflow_dispatch' && inputs.build_ios
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
