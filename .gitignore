@@ -32,9 +32,15 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Mobile builds (generated via Capacitor)
-/android
-/ios
+# Mobile build outputs & caches (keep Capacitor android/ and ios/ source projects tracked)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
 
 # OS & IDE
 .DS_Store

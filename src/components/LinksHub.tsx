@@ -8,6 +8,7 @@ import {
   Check,
   Clock,
   Copy,
+  Download,
   Globe,
   MapPin,
   MessageCircle,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { LooksLogo } from "./LooksLogo";
 import { BookingDrawer } from "./BookingDrawer";
+import { InstallAppPrompt, triggerInstallPopup } from "./InstallAppPrompt";
 import { formatTelHref, normalizeWhatsAppDigits } from "@/lib/constants";
 import { resolveMapsUrl } from "@/lib/content-schema";
 import type { Lang, SalonContent } from "@/lib/types";
@@ -268,8 +270,8 @@ export function LinksHub({ content }: LinksHubProps) {
           </Link>
         </main>
 
-        {/* Share / Copy Link Footer */}
-        <div className="mt-7 flex justify-center">
+        {/* Share / Copy Link & Install App Footer */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
             onClick={handleShareOrCopy}
@@ -288,6 +290,15 @@ export function LinksHub({ content }: LinksHubProps) {
               </>
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={triggerInstallPopup}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#141315] px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-white/85 transition hover:border-[#DFB775] hover:text-[#F6DCA7]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#DFB775]" aria-hidden="true" />
+            {lang === "pa" ? "ਐਪ ਇੰਸਟਾਲ ਕਰੋ" : "Install App"}
+          </button>
         </div>
       </div>
 
@@ -299,6 +310,8 @@ export function LinksHub({ content }: LinksHubProps) {
         salon={salon}
         dbReady={true}
       />
+
+      <InstallAppPrompt lang={lang} />
     </div>
   );
 }
