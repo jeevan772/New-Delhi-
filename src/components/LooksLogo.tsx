@@ -10,7 +10,7 @@ interface LooksLogoProps {
 }
 
 /**
- * Recreates SANDEEP KAMBOJ circular black/white/gold emblem.
+ * Recreates THE LOOKS Salon by Sandeep Kamboj circular black/white/gold emblem.
  * Uses stacked HTML <motion.div> layers for outer/inner ring rotations
  * so transform-origin stays centered on iOS Safari, Android WebView & Capacitor.
  */
@@ -33,7 +33,7 @@ export function LooksLogo({
       style={sizeStyle}
       className={`relative aspect-square shrink-0 select-none ${className}`}
       role="img"
-      aria-label="SANDEEP KAMBOJ Unisex Salon"
+      aria-label="THE LOOKS Salon by Sandeep Kamboj"
     >
       {/* Layer 1: Solid Obsidian Disc + Typography + Gold Filigree */}
       <svg
@@ -66,11 +66,11 @@ export function LooksLogo({
           fill="#FFFFFF"
           fontSize="16"
           fontWeight="600"
-          letterSpacing="9"
+          letterSpacing="8"
           className="font-ui"
         >
           <textPath href={`#topArc-${uid}`} startOffset="50%" textAnchor="middle">
-            THE SALON
+            THE LOOKS
           </textPath>
         </text>
 

@@ -100,7 +100,7 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
             className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0B0C] px-6 text-center"
-            aria-label="Sandeep Kamboj loading"
+            aria-label="THE LOOKS Salon by Sandeep Kamboj loading"
           >
             <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#DFB775]/15 blur-3xl" />
             <motion.div
@@ -125,7 +125,15 @@ export function SalonExperience({ content }: SalonExperienceProps) {
               transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
               className="font-display bg-gradient-to-r from-[#B88F4F] via-[#F7DFA6] to-[#DFB775] bg-clip-text text-3xl font-bold uppercase text-transparent sm:text-5xl"
             >
-              SANDEEP KAMBOJ
+              THE LOOKS
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.15 }}
+              className="mt-2 text-xs font-semibold uppercase tracking-[0.28em] text-white/80 sm:text-sm"
+            >
+              BY SANDEEP KAMBOJ
             </motion.p>
             <motion.div
               initial={{ scaleX: 0 }}
@@ -149,16 +157,16 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             <a href="#" className="flex min-w-0 shrink items-center gap-1.5 sm:gap-3">
               <LooksLogo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
               <div className="min-w-0 leading-none">
-                <span className="font-display block whitespace-nowrap text-xs font-bold tracking-[0.06em] text-[#DFB775] min-[390px]:text-sm min-[390px]:tracking-[0.12em] sm:text-base sm:tracking-[0.2em]">
-                  {salon.name}
+                <span className="font-display block whitespace-nowrap text-xs font-bold tracking-[0.1em] text-[#DFB775] min-[390px]:text-sm min-[390px]:tracking-[0.16em] sm:text-base sm:tracking-[0.2em]">
+                  THE LOOKS
                 </span>
-                <span className="hidden text-[9px] tracking-[0.24em] text-white/70 min-[440px]:block">
-                  UNISEX SALON
+                <span className="hidden text-[9px] uppercase tracking-[0.18em] text-white/70 min-[440px]:block">
+                  by Sandeep Kamboj
                 </span>
               </div>
             </a>
 
-            <nav className="hidden items-center gap-6 text-xs font-medium uppercase tracking-[0.16em] text-white/75 md:flex lg:gap-7">
+            <nav className="hidden items-center gap-5 text-xs font-medium uppercase tracking-[0.14em] text-white/75 md:flex lg:gap-6">
               <a href="#looks" className="transition hover:text-[#DFB775]">
                 {t.nav.looks}
               </a>
@@ -168,6 +176,9 @@ export function SalonExperience({ content }: SalonExperienceProps) {
               <a href="#services" className="transition hover:text-[#DFB775]">
                 {t.nav.services}
               </a>
+              <Link href="/links" className="transition hover:text-[#DFB775]">
+                {t.nav.links}
+              </Link>
               <Link
                 href="/admin"
                 className="flex items-center gap-1 transition hover:text-[#DFB775]"
@@ -233,9 +244,14 @@ export function SalonExperience({ content }: SalonExperienceProps) {
                 className="safe-pt relative z-10 border-b border-[#DFB775]/30 bg-[#0B0B0C] px-5 pb-6 pt-5"
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-display text-lg font-bold tracking-[0.2em] text-[#DFB775]">
-                    {salon.name}
-                  </span>
+                  <div>
+                    <span className="font-display block text-lg font-bold tracking-[0.2em] text-[#DFB775]">
+                      THE LOOKS
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-white/60">
+                      by Sandeep Kamboj
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
@@ -268,6 +284,13 @@ export function SalonExperience({ content }: SalonExperienceProps) {
                   >
                     {t.nav.services}
                   </a>
+                  <Link
+                    href="/links"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-[#DFB775]"
+                  >
+                    {t.nav.links}
+                  </Link>
                   <Link
                     href="/admin"
                     onClick={() => setMobileMenuOpen(false)}
@@ -306,6 +329,7 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             lang={lang}
             beforeImageUrl={salon.beforeImageUrl}
             afterImageUrl={salon.afterImageUrl}
+            transformations={salon.transformations}
           />
           <ServicesMenu
             lang={lang}
@@ -320,9 +344,12 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
               <LooksLogo size={68} />
               <div>
-                <h4 className="font-display text-lg font-bold tracking-[0.2em] text-[#DFB775]">
-                  {salon.name}
+                <h4 className="font-display text-lg font-bold tracking-[0.18em] text-[#DFB775]">
+                  THE LOOKS
                 </h4>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-white/70">
+                  Salon by Sandeep Kamboj
+                </p>
                 <p className="mt-1 max-w-sm text-xs text-white/55">
                   {lang === "pa" ? salon.taglinePa : salon.taglineEn}
                 </p>
@@ -375,6 +402,12 @@ export function SalonExperience({ content }: SalonExperienceProps) {
                   <MessageCircle className="h-3.5 w-3.5" />
                   {t.footer.whatsapp}
                 </a>
+                <Link
+                  href="/links"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/80 hover:border-[#DFB775] hover:text-[#DFB775]"
+                >
+                  {t.footer.links}
+                </Link>
                 <Link
                   href="/admin"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/65 hover:border-[#DFB775] hover:text-white"

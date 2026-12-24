@@ -1,9 +1,11 @@
 export const BUILTIN_SALON_IMAGES = [
   { url: "/salon-interior.jpg", label: "Salon interior" },
-  { url: "/hair-blowout.jpg", label: "Hair styling" },
+  { url: "/hair-before.jpg", label: "Hair before" },
+  { url: "/hair-blowout.jpg", label: "Hair styling (after)" },
+  { url: "/grooming-before.jpg", label: "Grooming before" },
+  { url: "/royal-grooming.jpg", label: "Royal grooming (after)" },
   { url: "/gold-facial.jpg", label: "Gold facial" },
   { url: "/luxury-nails.jpg", label: "Luxury nails" },
-  { url: "/royal-grooming.jpg", label: "Royal grooming" },
 ];
 
 export function normalizeImageUrl(value: string): { ok: boolean; value: string; converted?: string; warning?: string; error?: string } {

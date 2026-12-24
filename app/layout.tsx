@@ -14,14 +14,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "SANDEEP KAMBOJ — Unisex Salon",
+  title: "THE LOOKS — Salon by Sandeep Kamboj",
   description:
-    "Luxury hair, grooming, skin, and bridal studio styled in obsidian & champagne gold with smooth scroll effects and online appointment booking.",
+    "THE LOOKS Salon by Sandeep Kamboj — Luxury hair, grooming, skin, and bridal studio in Jalalabad (W) styled in obsidian & champagne gold.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "SANDEEP KAMBOJ",
+    title: "THE LOOKS Salon",
   },
   formatDetection: {
     telephone: true,

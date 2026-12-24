@@ -5,7 +5,7 @@ export default function Loading() {
         <div className="absolute inset-0 animate-spin rounded-full border-2 border-[#DFB775]/20 border-t-[#DFB775]" />
         <img
           src="/icons/icon-192.png"
-          alt="SANDEEP KAMBOJ Unisex Salon"
+          alt="THE LOOKS Salon by Sandeep Kamboj"
           width={92}
           height={92}
           className="h-[92px] w-[92px] rounded-full object-cover"
@@ -13,10 +13,10 @@ export default function Loading() {
       </div>
       <div className="space-y-1">
         <p className="text-[10px] font-semibold uppercase tracking-[0.36em] text-[#DFB775]/80">
-          UNISEX SALON
+          SALON BY SANDEEP KAMBOJ
         </p>
         <p className="font-display text-lg font-bold tracking-[0.26em] text-[#DFB775] sm:text-2xl">
-          SANDEEP KAMBOJ
+          THE LOOKS
         </p>
       </div>
     </div>

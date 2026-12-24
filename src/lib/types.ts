@@ -5,6 +5,14 @@ export interface StatItem {
   label: string;
 }
 
+export interface BeforeAfterPair {
+  id: string;
+  labelEn: string;
+  labelPa: string;
+  beforeImageUrl: string;
+  afterImageUrl: string;
+}
+
 export interface SalonInfo {
   name: string;
   phoneDisplay: string;
@@ -26,7 +34,9 @@ export interface SalonInfo {
   studioDescPa: string;
   beforeImageUrl?: string;
   afterImageUrl?: string;
+  transformations?: BeforeAfterPair[];
   mapsUrl?: string;
+  instagramUrl?: string;
   statsEn: StatItem[];
   statsPa: StatItem[];
 }

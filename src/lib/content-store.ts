@@ -2,7 +2,7 @@ import type { SalonContent } from "./types";
 
 export const defaultContent: SalonContent = {
   salon: {
-    name: "Sandeep Kamboj",
+    name: "THE LOOKS Salon by Sandeep Kamboj",
     phoneDisplay: "+91 96131 22420",
     whatsappDigits: "919613122420",
     addressEn: "Devi Dwara Temple, Near D.A.V School, Jalalabad (W)",
@@ -21,8 +21,24 @@ export const defaultContent: SalonContent = {
     studioTitlePa: "ਜਿੱਥੇ ਕਲਾਕਾਰੀ ਮਿਲਦੀ ਹੈ",
     studioDescEn: "A refined salon experience with personalised care.",
     studioDescPa: "ਨਿੱਜੀ ਦੇਖਭਾਲ ਨਾਲ ਸ਼ਾਨਦਾਰ ਸੈਲੂਨ ਅਨੁਭਵ.",
-    beforeImageUrl: "/hair-blowout.jpg",
+    beforeImageUrl: "/hair-before.jpg",
     afterImageUrl: "/hair-blowout.jpg",
+    transformations: [
+      {
+        id: "hair-blowout",
+        labelEn: "Hair Blowout",
+        labelPa: "ਹੇਅਰ ਬਲੋਆਉਟ",
+        beforeImageUrl: "/hair-before.jpg",
+        afterImageUrl: "/hair-blowout.jpg",
+      },
+      {
+        id: "royal-grooming",
+        labelEn: "Royal Grooming",
+        labelPa: "ਰੌਇਲ ਗਰੂਮਿੰਗ",
+        beforeImageUrl: "/grooming-before.jpg",
+        afterImageUrl: "/royal-grooming.jpg",
+      },
+    ],
     statsEn: [
       { value: "10+", label: "Years of craft" },
       { value: "25k+", label: "Happy clients" },
