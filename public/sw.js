@@ -1,4 +1,4 @@
-const CACHE_NAME = "sandeep-kamboj-salon-v20";
+const CACHE_NAME = "sandeep-kamboj-salon-v21";
 const SHELL_ASSETS = [
   "/manifest.json",
   "/icons/icon-192.png",
@@ -40,11 +40,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const isStaticAsset =
+    url.pathname.startsWith("/icons/") ||
+    url.pathname.startsWith("/images/") ||
+    url.pathname === "/manifest.json" ||
+    /\.(?:jpg|jpeg|png|svg|webp)$/i.test(url.pathname);
+
   // Network-First for static GET assets so updates propagate cleanly
   event.respondWith(
     fetch(request)
       .then((res) => {
-        if (res.ok && (url.pathname.startsWith("/icons/") || url.pathname.startsWith("/images/") || url.pathname === "/manifest.json")) {
+        if (res.ok && isStaticAsset) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
         }

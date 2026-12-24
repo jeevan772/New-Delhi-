@@ -10,7 +10,7 @@ export const defaultContent: SalonContent = {
     hoursEn: "Mon-Sun: 9 AM - 8 PM",
     hoursPa: "ਸੋਮ-ਐਤ: 9 AM - 8 PM",
     taglineEn: "Luxury hair, grooming & beauty",
-    taglinePa: "ਲਗਜ਼ਰੀ ਹੇਅਰ, ਗਰੂਮਿੰਗ ਅਤੇ ਬਿ੍ਯੂਟੀ",
+    taglinePa: "ਲਗਜ਼ਰੀ ਹੇਅਰ, ਗਰੂਮਿੰਗ ਅਤੇ ਬਿਊਟੀ",
     announcementEn: "Appointments available",
     announcementPa: "ਅਪਾਇੰਟਮੈਂਟ ਉਪਲਬਧ",
     studioImageUrl: "/salon-interior.jpg",

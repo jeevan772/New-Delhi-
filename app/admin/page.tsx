@@ -9,9 +9,14 @@ export default function AdminPage() {
         <p className="mt-3 text-sm text-[#CFC8BA]">
           The booking API is active. Configure environment credentials to enable remote booking persistence and authenticated management.
         </p>
-        <Link href="/api/health" className="mt-6 inline-block rounded-lg bg-[#DFB775] px-4 py-2 text-sm font-semibold text-[#0B0B0C]">
-          Check API health
-        </Link>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link href="/api/health" className="inline-block rounded-lg bg-[#DFB775] px-4 py-2 text-sm font-semibold text-[#0B0B0C]">
+            Check API health
+          </Link>
+          <Link href="/" className="inline-block rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-[#F5F2EB] hover:border-[#DFB775]">
+            Back to site
+          </Link>
+        </div>
       </div>
     </main>
   );

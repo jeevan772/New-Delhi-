@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import {
+  MAX_STYLIST_NOTE_LENGTH,
   TIME_SLOTS,
   getInitialBookingDateIST,
   getTodayIsoIST,
@@ -63,6 +64,27 @@ export function BookingDrawer({
   const [maxPerSlot, setMaxPerSlot] = useState(2);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
+  const resetForm = useCallback(() => {
+    setConfirmed(null);
+    setClientName("");
+    setPhone("");
+    setStylistNote("");
+    setError("");
+    const today = getTodayIsoIST();
+    setDate((curr) =>
+      curr && isValidIsoDate(curr) && curr >= today ? curr : getInitialBookingDateIST()
+    );
+  }, []);
+
+  const handleClose = useCallback(() => {
+    if (confirmed) {
+      resetForm();
+    } else {
+      setError("");
+    }
+    onClose();
+  }, [confirmed, resetForm, onClose]);
+
   // Sync preselected service & initial valid IST date ONLY when drawer opens / props change
   // (Leaving `serviceId` out of deps stops the dropdown from snapping back after user picks a service.)
   useEffect(() => {
@@ -87,14 +109,14 @@ export function BookingDrawer({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") handleClose();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, onClose]);
+  }, [open, handleClose]);
 
   // Fetch live slot availability when open, date changes, or user starts a new booking
   useEffect(() => {
@@ -234,27 +256,6 @@ export function BookingDrawer({
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const resetForm = () => {
-    setConfirmed(null);
-    setClientName("");
-    setPhone("");
-    setStylistNote("");
-    setError("");
-    const today = getTodayIsoIST();
-    setDate((curr) =>
-      curr && isValidIsoDate(curr) && curr >= today ? curr : getInitialBookingDateIST()
-    );
-  };
-
-  const handleClose = () => {
-    if (confirmed) {
-      resetForm();
-    } else {
-      setError("");
-    }
-    onClose();
   };
 
   const waText = confirmed
@@ -523,7 +524,7 @@ export function BookingDrawer({
                   <textarea
                     id="booking-note"
                     rows={3}
-                    maxLength={300}
+                    maxLength={MAX_STYLIST_NOTE_LENGTH}
                     placeholder={t.notePlaceholder}
                     value={stylistNote}
                     onChange={(e) => setStylistNote(e.target.value)}

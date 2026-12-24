@@ -1,3 +1,5 @@
+import { normalizeWhatsAppDigits } from "./constants";
+
 export function buildWhatsAppBookingLink(booking: {
   clientName: string;
   phone: string;
@@ -8,7 +10,7 @@ export function buildWhatsAppBookingLink(booking: {
   priceInr: number;
   status: string;
 }) {
-  const digits = booking.phone.replace(/\D/g, "");
+  const digits = normalizeWhatsAppDigits(booking.phone);
   const text = [
     `Hi, ${booking.clientName}!`,
     `Booking: ${booking.refCode}`,

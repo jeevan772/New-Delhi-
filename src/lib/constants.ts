@@ -22,12 +22,21 @@ export const TIME_SLOTS = [
   "07:00 PM",
 ] as const;
 
+export const MAX_STYLIST_NOTE_LENGTH = 300;
+
 export function sanitizeDigits(value: string) {
   return value.replace(/\D/g, "");
 }
 
 export function normalizeWhatsAppDigits(value: string) {
-  return sanitizeDigits(value).replace(/^91/, "");
+  const digits = sanitizeDigits(value).replace(/^0+/, "");
+  if (digits.length === 10) return `91${digits}`;
+  return digits;
+}
+
+export function formatTelHref(value: string) {
+  const digits = normalizeWhatsAppDigits(value);
+  return digits ? `tel:+${digits}` : "tel:";
 }
 
 export function getTodayIsoIST() {
@@ -46,11 +55,23 @@ export function getInitialBookingDateIST() {
 }
 
 export function isValidIsoDate(value: string) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return (
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month - 1 &&
+    parsed.getUTCDate() === day
+  );
 }
 
 export function isTimeSlotPastIST(date: string, slot: string) {
-  if (date !== getTodayIsoIST()) return false;
+  const today = getTodayIsoIST();
+  if (date < today) return true;
+  if (date > today) return false;
   const match = slot.match(/^(\d{2}):(\d{2}) (AM|PM)$/);
   if (!match) return true;
   let hour = Number(match[1]) % 12;

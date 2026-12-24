@@ -21,10 +21,20 @@ export function getBookings() {
   return globalThis.__sandeepBookings ?? (globalThis.__sandeepBookings = []);
 }
 
+export function hasDuplicateBooking(phone: string, date: string, timeSlot: string) {
+  return getBookings().some(
+    (b) =>
+      b.status !== "CANCELLED" &&
+      b.phone === phone &&
+      b.date === date &&
+      b.timeSlot === timeSlot
+  );
+}
+
 export function addBooking(record: Omit<BookingRecord, "id" | "refCode" | "createdAt" | "status">) {
   const bookings = getBookings();
   const id = crypto.randomUUID();
-  const refCode = `SK-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+  const refCode = `SK-${id.slice(0, 8).toUpperCase()}`;
   const booking: BookingRecord = {
     ...record,
     id,

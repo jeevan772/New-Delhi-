@@ -91,7 +91,9 @@ export function SignatureLooks({ lang, looks }: SignatureLooksProps) {
         <motion.div
           ref={trackRef}
           style={{ x }}
-          className="flex w-max flex-row-reverse gap-5 self-end px-5 will-change-transform sm:gap-8 sm:px-10 lg:px-16"
+          className={`flex w-max gap-5 px-5 will-change-transform sm:gap-8 sm:px-10 lg:px-16 ${
+            maxShift > 0 ? "flex-row-reverse self-end" : "mx-auto"
+          }`}
         >
           {looks.map((card, idx) => {
             const hasImage = Boolean(card.imageUrl && !brokenImages[card.id]);

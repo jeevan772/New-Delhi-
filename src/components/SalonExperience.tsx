@@ -26,7 +26,7 @@ import { StatsStrip } from "./StatsStrip";
 import { CraftShowcase } from "./CraftShowcase";
 import { ServicesMenu } from "./ServicesMenu";
 import { BookingDrawer } from "./BookingDrawer";
-import { normalizeWhatsAppDigits } from "@/lib/constants";
+import { formatTelHref, normalizeWhatsAppDigits } from "@/lib/constants";
 import { resolveMapsUrl } from "@/lib/content-schema";
 import { copy } from "@/lib/translations";
 import type { Lang, SalonContent, ServiceItem } from "@/lib/types";
@@ -111,14 +111,14 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             >
               {lang === "pa" ? "ਸੈਲੂਨ ਅਤੇ ਅਕੈਡਮੀ" : "SALON & ACADEMY"}
             </motion.p>
-            <motion.h1
+            <motion.p
               initial={{ opacity: 0, letterSpacing: "0.45em", scale: 0.94 }}
               animate={{ opacity: 1, letterSpacing: "0.22em", scale: 1 }}
               transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
               className="font-display bg-gradient-to-r from-[#B88F4F] via-[#F7DFA6] to-[#DFB775] bg-clip-text text-3xl font-bold uppercase text-transparent sm:text-5xl"
             >
               SANDEEP KAMBOJ
-            </motion.h1>
+            </motion.p>
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
@@ -142,13 +142,7 @@ export function SalonExperience({ content }: SalonExperienceProps) {
               <LooksLogo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
               <div className="min-w-0 leading-none">
                 <span className="font-display block whitespace-nowrap text-xs font-bold tracking-[0.06em] text-[#DFB775] min-[390px]:text-sm min-[390px]:tracking-[0.12em] sm:text-base sm:tracking-[0.2em]">
-                  {salon.name.toUpperCase() === "SANDEEP KAMBOJ" ? (
-                    <>
-                      <span className="hidden min-[440px]:inline">THE </span>SANDEEP KAMBOJ
-                    </>
-                  ) : (
-                    salon.name
-                  )}
+                  {salon.name}
                 </span>
                 <span className="hidden text-[9px] tracking-[0.24em] text-white/70 min-[440px]:block">
                   UNISEX SALON
@@ -341,7 +335,7 @@ export function SalonExperience({ content }: SalonExperienceProps) {
               <p className="flex items-center justify-center gap-1.5 text-white/80 md:justify-end">
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#DFB775]" />
                 <a
-                  href={`tel:+${normalizeWhatsAppDigits(salon.phoneDisplay)}`}
+                  href={formatTelHref(salon.phoneDisplay)}
                   className="transition hover:text-[#DFB775]"
                 >
                   {salon.phoneDisplay}
@@ -358,14 +352,14 @@ export function SalonExperience({ content }: SalonExperienceProps) {
                   {t.footer.directions}
                 </a>
                 <a
-                  href={`tel:+${normalizeWhatsAppDigits(salon.phoneDisplay)}`}
+                  href={formatTelHref(salon.phoneDisplay)}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/80 hover:border-[#DFB775] hover:text-[#DFB775]"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#DFB775]" />
                   {t.footer.call}
                 </a>
                 <a
-                  href={`https://wa.me/${salon.whatsappDigits}`}
+                  href={`https://wa.me/${normalizeWhatsAppDigits(salon.whatsappDigits)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB775]/40 px-3 py-1.5 text-[11px] text-[#DFB775] hover:bg-[#DFB775] hover:text-[#0B0B0C]"

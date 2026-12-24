@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { MoveHorizontal } from "lucide-react";
 import { copy } from "@/lib/translations";
@@ -24,6 +24,14 @@ export function CraftShowcase({
   const [beforeFailed, setBeforeFailed] = useState(false);
   const [afterFailed, setAfterFailed] = useState(false);
   const t = copy[lang].craft;
+
+  useEffect(() => {
+    setBeforeFailed(false);
+  }, [beforeImageUrl]);
+
+  useEffect(() => {
+    setAfterFailed(false);
+  }, [afterImageUrl]);
 
   const showBeforeImg = Boolean(beforeImageUrl && !beforeFailed);
   const showAfterImg = Boolean(afterImageUrl && !afterFailed);

@@ -1,28 +1,60 @@
 import { NextResponse } from "next/server";
-import { addBooking, getAvailability } from "@/lib/booking-store";
-import { isValidIsoDate, sanitizeDigits, TIME_SLOTS } from "@/lib/constants";
+import { addBooking, getAvailability, hasDuplicateBooking } from "@/lib/booking-store";
+import {
+  getTodayIsoIST,
+  isValidIsoDate,
+  MAX_STYLIST_NOTE_LENGTH,
+  normalizeWhatsAppDigits,
+  sanitizeDigits,
+  TIME_SLOTS,
+} from "@/lib/constants";
 import { defaultContent } from "@/lib/content-store";
 
 export async function POST(request: Request) {
-  let body: { clientName?: string; phone?: string; serviceId?: string; date?: string; timeSlot?: string; stylistNote?: string };
+  let raw: unknown;
   try {
-    body = await request.json();
+    raw = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const clientName = body.clientName?.trim() || "";
-  const phone = sanitizeDigits(body.phone || "");
-  const service = defaultContent.services.find((item) => item.id === body.serviceId && item.active);
-  const date = body.date || "";
-  const timeSlot = body.timeSlot || "";
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+  }
 
-  if (clientName.length < 2) return NextResponse.json({ error: "Please enter a valid name." }, { status: 400 });
-  if (phone.length < 10 || phone.length > 15) return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
+  const body = raw as Record<string, unknown>;
+  const clientName = typeof body.clientName === "string" ? body.clientName.trim() : "";
+  const rawPhone = typeof body.phone === "string" ? body.phone : "";
+  const phoneDigits = sanitizeDigits(rawPhone);
+  const serviceId = typeof body.serviceId === "string" ? body.serviceId : "";
+  const service = defaultContent.services.find((item) => item.id === serviceId && item.active);
+  const date = typeof body.date === "string" ? body.date.trim() : "";
+  const timeSlot = typeof body.timeSlot === "string" ? body.timeSlot.trim() : "";
+  const stylistNote =
+    typeof body.stylistNote === "string"
+      ? body.stylistNote.trim().slice(0, MAX_STYLIST_NOTE_LENGTH) || undefined
+      : undefined;
+
+  if (clientName.length < 2 || clientName.length > 100) {
+    return NextResponse.json({ error: "Please enter a valid name." }, { status: 400 });
+  }
+  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+    return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
+  }
   if (!service) return NextResponse.json({ error: "No active service selected." }, { status: 400 });
-  if (!isValidIsoDate(date)) return NextResponse.json({ error: "Invalid date." }, { status: 400 });
+  if (!isValidIsoDate(date) || date < getTodayIsoIST()) {
+    return NextResponse.json({ error: "Invalid date." }, { status: 400 });
+  }
   if (!(TIME_SLOTS as readonly string[]).includes(timeSlot)) {
     return NextResponse.json({ error: "Invalid time slot." }, { status: 400 });
+  }
+
+  const normalizedPhone = normalizeWhatsAppDigits(rawPhone);
+  if (hasDuplicateBooking(normalizedPhone, date, timeSlot)) {
+    return NextResponse.json(
+      { error: "You already have a booking for this time slot." },
+      { status: 409 }
+    );
   }
 
   const availability = getAvailability(date);
@@ -32,11 +64,11 @@ export async function POST(request: Request) {
 
   const booking = addBooking({
     clientName,
-    phone,
+    phone: normalizedPhone,
     serviceId: service.id,
     date,
     timeSlot,
-    stylistNote: body.stylistNote?.trim() || undefined,
+    stylistNote,
   });
 
   return NextResponse.json({

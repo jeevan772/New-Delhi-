@@ -64,9 +64,9 @@ export function LooksLogo({
 
         <text
           fill="#FFFFFF"
-          fontSize="18.5"
+          fontSize="13.5"
           fontWeight="600"
-          letterSpacing="11"
+          letterSpacing="5"
           className="font-ui"
         >
           <textPath href={`#topArc-${uid}`} startOffset="50%" textAnchor="middle">
@@ -90,12 +90,12 @@ export function LooksLogo({
 
         <text
           x="180"
-          y="196"
+          y="188"
           textAnchor="middle"
           fill={`url(#goldGrad-${uid})`}
-          fontSize="53"
+          fontSize="22"
           fontWeight="700"
-          letterSpacing="8"
+          letterSpacing="2.5"
           className="font-display"
         >
           SANDEEP KAMBOJ
@@ -117,9 +117,9 @@ export function LooksLogo({
 
         <text
           fill="#FFFFFF"
-          fontSize="15.5"
+          fontSize="13.5"
           fontWeight="600"
-          letterSpacing="8.5"
+          letterSpacing="6"
           className="font-ui"
         >
           <textPath href={`#botArc-${uid}`} startOffset="50%" textAnchor="middle">

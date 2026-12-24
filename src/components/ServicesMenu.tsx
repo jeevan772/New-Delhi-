@@ -240,7 +240,7 @@ export function ServicesMenu({
           />
           <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-[#F6DCA7]/35 bg-[#09090a]/75 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#F6DCA7] backdrop-blur-md">
             <MapPin className="h-3 w-3 text-[#DFB775]" aria-hidden="true" />
-            {lang === "pa" ? "ਜਲਾਲਾਬਾਦ (ਪੱਛਮ)" : "JALALABAD (W)"}
+            {lang === "pa" ? salon.addressPa : salon.addressEn}
           </span>
         </div>
 

@@ -79,13 +79,19 @@ export function HeroScroll({ lang, announcement, onBookClick }: HeroScrollProps)
         </motion.p>
 
         {/* Kinetic Flanking Headline + Counter-Rotating Center Logo */}
-        <div className="relative flex w-full max-w-6xl items-center justify-center gap-4 sm:gap-8">
-          <motion.h1
+        <h1 className="sr-only">
+          {t.left} {t.right}
+        </h1>
+        <div
+          className="relative flex w-full max-w-6xl items-center justify-center gap-4 sm:gap-8"
+          aria-hidden="true"
+        >
+          <motion.span
             style={{ x: leftTextX, opacity: headlineOpacity }}
             className="font-display pointer-events-none hidden text-4xl font-bold tracking-[0.16em] text-white/90 md:block lg:text-6xl"
           >
             {t.left}
-          </motion.h1>
+          </motion.span>
 
           <motion.div
             style={{ scale: logoScale, opacity: logoOpacity }}
@@ -97,12 +103,12 @@ export function HeroScroll({ lang, announcement, onBookClick }: HeroScrollProps)
             />
           </motion.div>
 
-          <motion.h1
+          <motion.span
             style={{ x: rightTextX, opacity: headlineOpacity }}
             className="font-display pointer-events-none hidden text-4xl font-bold tracking-[0.16em] gold-gradient-text md:block lg:text-6xl"
           >
             {t.right}
-          </motion.h1>
+          </motion.span>
         </div>
 
         {/* Mobile Split Text */}
