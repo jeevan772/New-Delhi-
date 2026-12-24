@@ -64,18 +64,18 @@ export function LooksLogo({
 
         <text
           fill="#FFFFFF"
-          fontSize="13.5"
+          fontSize="16"
           fontWeight="600"
-          letterSpacing="5"
+          letterSpacing="9"
           className="font-ui"
         >
           <textPath href={`#topArc-${uid}`} startOffset="50%" textAnchor="middle">
-            SANDEEP KAMBOJ
+            THE SALON
           </textPath>
         </text>
 
         <g
-          transform="translate(180 120)"
+          transform="translate(180 112)"
           fill="none"
           stroke={`url(#goldGrad-${uid})`}
           strokeWidth="1.8"
@@ -90,19 +90,31 @@ export function LooksLogo({
 
         <text
           x="180"
-          y="188"
+          y="168"
           textAnchor="middle"
           fill={`url(#goldGrad-${uid})`}
-          fontSize="22"
+          fontSize="36"
           fontWeight="700"
-          letterSpacing="2.5"
+          letterSpacing="5"
           className="font-display"
         >
-          SANDEEP KAMBOJ
+          SANDEEP
+        </text>
+        <text
+          x="180"
+          y="208"
+          textAnchor="middle"
+          fill={`url(#goldGrad-${uid})`}
+          fontSize="36"
+          fontWeight="700"
+          letterSpacing="5"
+          className="font-display"
+        >
+          KAMBOJ
         </text>
 
         <g
-          transform="translate(180 236) scale(1 -1)"
+          transform="translate(180 246) scale(1 -1)"
           fill="none"
           stroke={`url(#goldGrad-${uid})`}
           strokeWidth="1.8"
@@ -117,9 +129,9 @@ export function LooksLogo({
 
         <text
           fill="#FFFFFF"
-          fontSize="13.5"
+          fontSize="14"
           fontWeight="600"
-          letterSpacing="6"
+          letterSpacing="7"
           className="font-ui"
         >
           <textPath href={`#botArc-${uid}`} startOffset="50%" textAnchor="middle">

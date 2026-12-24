@@ -13,19 +13,20 @@
   <circle cx="180" cy="180" r="166" fill="none" stroke="#FFFFFF" stroke-width="5.5" />
   <circle cx="180" cy="180" r="153" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
   <circle cx="180" cy="180" r="141" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="22 6 4 6" />
-  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="5">
-    <textPath href="#topArc" startOffset="50%" text-anchor="middle">SANDEEP KAMBOJ</textPath>
+  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="9">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">THE SALON</textPath>
   </text>
-  <g transform="translate(180 120)" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round">
+  <g transform="translate(180 112)" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round">
     <path d="M -82 4 C -56 4, -46 -13, -29 -7 C -15 -3, -12 9, 0 0 C 12 9, 15 -3, 29 -7 C 46 -13, 56 4, 82 4" />
     <circle cx="0" cy="-11" r="3" fill="#DFB775" />
   </g>
-  <text x="180" y="188" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="700" letter-spacing="2.5">SANDEEP KAMBOJ</text>
-  <g transform="translate(180 236) scale(1 -1)" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round">
+  <text x="180" y="168" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, Georgia, serif" font-size="36" font-weight="700" letter-spacing="5">SANDEEP</text>
+  <text x="180" y="208" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, Georgia, serif" font-size="36" font-weight="700" letter-spacing="5">KAMBOJ</text>
+  <g transform="translate(180 246) scale(1 -1)" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round">
     <path d="M -82 4 C -56 4, -46 -13, -29 -7 C -15 -3, -12 9, 0 0 C 12 9, 15 -3, 29 -7 C 46 -13, 56 4, 82 4" />
     <circle cx="0" cy="-11" r="3" fill="#DFB775" />
   </g>
-  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="6">
+  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="7">
     <textPath href="#botArc" startOffset="50%" text-anchor="middle">UNISEX SALON</textPath>
   </text>
 </svg>

@@ -103,13 +103,21 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             aria-label="Sandeep Kamboj loading"
           >
             <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#DFB775]/15 blur-3xl" />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="relative mb-5 drop-shadow-[0_0_32px_rgba(223,183,117,0.3)]"
+            >
+              <LooksLogo className="h-28 w-28 sm:h-36 sm:w-36" />
+            </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-3 text-[11px] font-semibold uppercase tracking-[0.42em] text-[#DFB775]/80"
+              className="mb-2 text-[11px] font-semibold uppercase tracking-[0.42em] text-[#DFB775]/80"
             >
-              {lang === "pa" ? "ਸੈਲੂਨ ਅਤੇ ਅਕੈਡਮੀ" : "SALON & ACADEMY"}
+              {lang === "pa" ? "ਯੂਨੀਸੈਕਸ ਸੈਲੂਨ" : "UNISEX SALON"}
             </motion.p>
             <motion.p
               initial={{ opacity: 0, letterSpacing: "0.45em", scale: 0.94 }}
